@@ -16,13 +16,11 @@ export const site = {
   ],
   primaryCta: { label: 'Contact the team', href: '#contact' },
   secondaryCta: { label: 'See how it works', href: '#how-it-works' },
-  statusNote: 'Engineering prototype. Not for use with real medication.',
 }
 
 export const hero = {
   kicker: 'Adhera Carousel / Smart medication dispenser',
   headline: ['Every dose on time,', 'at home or on the go.'],
-  sub: 'A cordless dispenser that reminds, waits for one button press, and releases the dose that is due. Missed doses are moved into a locked bin, and family members get an alert.',
   facts: [
     { value: '28', label: 'dose events per cassette' },
     { value: '48 h+', label: 'battery design runtime' },
@@ -145,19 +143,34 @@ export const inside = {
   ],
 }
 
+// Competitor facts come from each manufacturer's site and major retailer listings (checked Nov 2026):
+// herohealth.com/our-product, epill.com/dispense.html, LiveFine listings on livefineproduct.com and walmart.com.
+// Re-check before changing; keep wording to what those pages state.
 export const comparison = {
-  heading: 'How it compares.',
-  note: 'Typical features and public list prices for each category. Indicative only.',
-  columns: ['Plastic pillbox', 'Alarm carousel', 'Subscription dispenser', 'Adhera Carousel'],
-  rows: [
-    { label: 'Cost to own', values: ['About $10', 'About $90, one time', '$30 to $50 a month', '$249 target, no required fee'] },
-    { label: 'Reminders', values: ['None', 'Alarm', 'Yes', 'Light, voice, screen and app'] },
-    { label: 'Locks future doses', values: ['No', 'Partly', 'Yes', 'Yes'] },
-    { label: 'Missed doses', values: ['Left in the box', 'Left in the tray', 'Varies', 'Diverted to a locked bin'] },
-    { label: 'Pill passage sensing', values: ['No', 'No', 'Varies', 'Three beams and jam detection'] },
-    { label: 'Caregiver alerts', values: ['No', 'No', 'Yes', 'Wi-Fi or phone relay'] },
-    { label: 'Battery and travel', values: ['Travels, no power', 'Basic battery', 'Usually mains, stays home', '48 h+ battery, travel cassette'] },
+  heading: 'Caregiver alerts, without the monthly bill.',
+  sub: 'Connected dispensers usually mean a subscription. Here is what each option costs to own for three years.',
+  costTitle: 'Cost to own over three years',
+  costs: [
+    { name: 'Hero', low: 1440, high: 2160, value: '$1,440 to $2,160', detail: '$39.99 to $59.99 a month', alerts: true },
+    { name: 'e-pill MedSmart PLUS', low: 790, value: '$790', detail: '$789.95 device', alerts: true },
+    { name: 'Adhera Carousel', low: 249, value: '$249', detail: 'Target price, no required subscription', alerts: true, ours: true },
+    { name: 'LiveFine 28-day', low: 90, value: '$90', detail: '$89.99 device, alarm only', alerts: false },
   ],
+  columns: ['Hero', 'e-pill MedSmart PLUS', 'LiveFine 28-day', 'Adhera Carousel'],
+  rows: [
+    { label: 'How you pay', values: ['Monthly plan, 12-month minimum on lower rates', 'Device purchase', 'Device purchase', 'One-time purchase'] },
+    { label: 'Caregiver alerts', values: ['App alerts over Wi-Fi', 'Phone call through a phone jack', 'None on this model', 'App alerts over Wi-Fi, or relayed by phone over Bluetooth'] },
+    { label: 'Access to pills', values: ['Passcode protection', 'Tamper resistant', 'Key-locked lid', 'Locked until a button press in the dose window'] },
+  ],
+  extrasTitle: 'Also built into Adhera Carousel',
+  extras: [
+    { icon: 'lock', text: 'Missed doses go to a locked bin' },
+    { icon: 'travel', text: 'Cassette doubles as a travel pillbox' },
+    { icon: 'battery', text: '48 h+ battery, carry it room to room' },
+    { icon: 'beams', text: 'Beams detect pills passing into the cup' },
+    { icon: 'voice', text: 'Offline voice, no audio stored' },
+  ],
+  note: 'Competitor prices and features are from each manufacturer\u2019s website and major retailers, checked November 2026, and may change. Hero\u2019s three-year cost uses its $39.99 prepaid and $59.99 no-commitment monthly rates. Adhera Carousel is a prototype and its price is a design target.',
 }
 
 export const story = {

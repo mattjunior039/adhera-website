@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { ShaderGradient, ShaderGradientCanvas } from '@shadergradient/react'
-import { Info } from '@phosphor-icons/react'
 import { Button } from '../components/Button'
 import { HeroScene } from '../three/HeroScene'
 import { hero, site } from '../content'
@@ -50,16 +49,13 @@ export function Hero() {
             <br />
             <span>{hero.headline[1]}</span>
           </motion.h1>
-          <motion.p {...enter(0.15)} className="mt-6 max-w-[44ch] text-lg leading-relaxed text-muted">
-            {hero.sub}
-          </motion.p>
-          <motion.div {...enter(0.25)} className="mt-10 flex flex-wrap items-center gap-4">
+          <motion.div {...enter(0.2)} className="mt-10 flex flex-wrap items-center gap-4">
             <Button href={site.secondaryCta.href}>{site.secondaryCta.label}</Button>
             <Button href={site.primaryCta.href} variant="ghost">
               {site.primaryCta.label}
             </Button>
           </motion.div>
-          <motion.dl {...enter(0.35)} className="hero-facts">
+          <motion.dl {...enter(0.3)} className="hero-facts">
             {hero.facts.map((fact) => (
               <div key={fact.label}>
                 <dt>{fact.value}</dt>
@@ -67,10 +63,6 @@ export function Hero() {
               </div>
             ))}
           </motion.dl>
-          <motion.p {...enter(0.42)} className="hero-status">
-            <Info size={14} aria-hidden="true" />
-            {site.statusNote}
-          </motion.p>
         </div>
 
         <div className="hero-object col-span-12 lg:col-span-7">

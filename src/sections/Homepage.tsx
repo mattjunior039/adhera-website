@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import {
   ArrowUpRight,
+  BatteryCharging,
   Bell,
   Clock,
   Copy,
@@ -9,8 +10,10 @@ import {
   HandTap,
   Info,
   LockKey,
+  Microphone,
   Phone,
   Receipt,
+  Suitcase,
   Tray,
   Users,
   Waveform,
@@ -26,11 +29,11 @@ import './carousel.css'
 const icons: Record<string, Icon> = { clock: Clock, copy: Copy, users: Users, receipt: Receipt }
 const number = (index: number) => String(index + 1).padStart(2, '0')
 
-function Section({ id, label, children, className = '' }: { id: string; label: string; children: ReactNode; className?: string }) {
+function Section({ id, label, children, className = '' }: { id: string; label?: string; children: ReactNode; className?: string }) {
   return (
     <section id={id} className={`home-section ${className}`} aria-labelledby={`${id}-heading`}>
       <div className="home-container">
-        <div className="eyebrow">{label}</div>
+        {label && <div className="eyebrow">{label}</div>}
         {children}
       </div>
     </section>
@@ -73,7 +76,7 @@ function WorkflowStepCopy({ step }: { step: (typeof howItWorks.steps)[number] })
 
 export function Problem() {
   return (
-    <Section id="problem" label="The everyday problem">
+    <Section id="problem">
       <div className="problem-top">
         <Heading id="problem">{problem.heading}</Heading>
         <div className="problem-stat">
@@ -188,20 +191,51 @@ export function HowItWorks() {
   )
 }
 
+const EXTRA_ICONS: Record<string, Icon> = { lock: LockKey, travel: Suitcase, battery: BatteryCharging, beams: Waveform, voice: Microphone }
+const COST_MAX = Math.max(...comparison.costs.map((c) => c.high ?? c.low))
+
 export function Comparison() {
   const last = comparison.columns.length - 1
   return (
-    <Section id="comparison" label="The Adhera approach">
-      <Heading id="comparison">{comparison.heading}</Heading>
-      <p className="table-hint">
-        Compare approaches <span aria-hidden="true">↔</span>
-      </p>
-      <div className="comparison-scroll" role="region" aria-label="Product comparison, scroll horizontally on smaller screens" tabIndex={0}>
+    <Section id="comparison" label="How it compares">
+      <Heading id="comparison" sub={comparison.sub}>
+        {comparison.heading}
+      </Heading>
+
+      <Reveal className="cost-chart">
+        <h3 className="cost-title">{comparison.costTitle}</h3>
+        <ul>
+          {comparison.costs.map((cost) => {
+            const solid = (cost.low / COST_MAX) * 100
+            const range = cost.high ? ((cost.high - cost.low) / COST_MAX) * 100 : 0
+            return (
+              <li key={cost.name} className={`cost-row ${cost.ours ? 'is-ours' : ''}`} title={`${cost.name}: ${cost.value} over three years (${cost.detail})`}>
+                <div className="cost-name">
+                  <strong>{cost.name}</strong>
+                  <span>
+                    {cost.detail}
+                    {!cost.alerts && ' · no caregiver alerts'}
+                  </span>
+                </div>
+                <div className="cost-track" aria-hidden="true">
+                  <span className="cost-bar" style={{ width: `${solid}%` }} />
+                  {range > 0 && <span className="cost-range" style={{ width: `${range}%` }} />}
+                </div>
+                <div className="cost-value">{cost.value}</div>
+              </li>
+            )
+          })}
+        </ul>
+      </Reveal>
+
+      <div className="comparison-scroll" role="region" aria-label="Feature comparison, scroll horizontally on smaller screens" tabIndex={0}>
         <table className="comparison-table comparison-table-wide">
-          <caption className="sr-only">{comparison.heading}</caption>
+          <caption className="sr-only">Feature comparison</caption>
           <thead>
             <tr>
-              <th scope="col">At a glance</th>
+              <th scope="col">
+                <span className="sr-only">Feature</span>
+              </th>
               {comparison.columns.map((column, i) => (
                 <th className={i === last ? 'adhera-column' : ''} scope="col" key={column}>
                   {i === last && <span className="brand-dot" />}
@@ -223,6 +257,21 @@ export function Comparison() {
             ))}
           </tbody>
         </table>
+      </div>
+
+      <div className="extras">
+        <h3>{comparison.extrasTitle}</h3>
+        <ul>
+          {comparison.extras.map((extra) => {
+            const Glyph = EXTRA_ICONS[extra.icon]
+            return (
+              <li key={extra.text}>
+                <Glyph size={22} weight="light" />
+                <span>{extra.text}</span>
+              </li>
+            )
+          })}
+        </ul>
       </div>
       <p className="comparison-note">{comparison.note}</p>
     </Section>
