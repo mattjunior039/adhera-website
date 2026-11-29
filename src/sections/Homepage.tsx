@@ -2,11 +2,8 @@ import { useState, type ReactNode } from 'react'
 import {
   ArrowUpRight,
   Bell,
-  CalendarCheck,
-  Check,
   Clock,
   Copy,
-  Cpu,
   DeviceMobile,
   EnvelopeSimple,
   HandTap,
@@ -14,8 +11,6 @@ import {
   LockKey,
   Phone,
   Receipt,
-  ShieldCheck,
-  CloudArrowUp,
   Tray,
   Users,
   Waveform,
@@ -24,7 +19,7 @@ import {
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/react'
 import { Reveal } from '../components/Reveal'
 import { StepDiagram } from './StepDiagrams'
-import { problem, howItWorks, specs, safety, comparison, story, team, contact, site, footer } from '../content'
+import { problem, howItWorks, comparison, story, team, contact, site, footer } from '../content'
 import './homepage.css'
 import './carousel.css'
 
@@ -193,72 +188,6 @@ export function HowItWorks() {
   )
 }
 
-export function Specs() {
-  return (
-    <Section id="specs" label="At a glance" className="specs-section">
-      <Heading id="specs">{specs.heading}</Heading>
-      <dl className="spec-grid">
-        {specs.items.map((item, i) => (
-          <Reveal key={item.label} delay={0.04 * i} className="spec-cell">
-            <dt>
-              <span className="spec-value">{item.value}</span>
-              <span className="spec-unit">{item.unit}</span>
-            </dt>
-            <dd>{item.label}</dd>
-          </Reveal>
-        ))}
-      </dl>
-    </Section>
-  )
-}
-
-export function Safety() {
-  const flowIcons = [CalendarCheck, CloudArrowUp, Cpu, HandTap]
-  return (
-    <Section id="safety" label="Safety & privacy" className="privacy-section">
-      <div className="privacy-heading">
-        <Heading id="safety" sub={safety.sub}>
-          {safety.heading}
-        </Heading>
-        <div className="privacy-seal">
-          <ShieldCheck size={72} weight="thin" aria-hidden="true" />
-          <span>Release lives on the device</span>
-        </div>
-      </div>
-      <div className="privacy-boundary">
-        <div className="privacy-flow">
-          {safety.flow.map((item, i) => {
-            const Glyph = flowIcons[i]
-            return (
-              <div className={`privacy-node ${i >= 2 ? 'privacy-node-core' : ''}`} key={item.key}>
-                <div className="flow-symbol">
-                  <Glyph size={30} weight="light" />
-                </div>
-                <span className="mono">{number(i)}</span>
-                <h3>{item.label}</h3>
-                <p>{item.detail}</p>
-                {i < 3 && (
-                  <span className="flow-connector" aria-hidden="true">
-                    →
-                  </span>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </div>
-      <ul className="privacy-promises safety-promises">
-        {safety.promises.map((text) => (
-          <li key={text}>
-            <Check size={18} />
-            <span>{text}</span>
-          </li>
-        ))}
-      </ul>
-    </Section>
-  )
-}
-
 export function Comparison() {
   const last = comparison.columns.length - 1
   return (
@@ -398,9 +327,6 @@ export function Footer() {
             ))}
             <a href="#contact">Contact</a>
           </nav>
-        </div>
-        <div className="footer-logo" aria-hidden="true">
-          <img src={logo} alt="" />
         </div>
         <p className="footer-disclaimer">
           <Info size={14} aria-hidden="true" />

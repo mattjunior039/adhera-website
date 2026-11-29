@@ -20,14 +20,22 @@ const EXPLORER_PARTS: Record<string, { nodes: string[]; ghost?: boolean }> = {
 const INITIAL_TARGET: [number, number, number] = [0, 4.6, 0]
 
 // Keeps the user's orbit direction but eases the distance and target height to frame each view.
-function Dolly({ exploded }: { exploded: boolean }) {
+export type ExplorerView = 'assembled' | 'exploded' | 'travel'
+
+const FRAMING: Record<ExplorerView, { y: number; distance: number }> = {
+  assembled: { y: 3.3, distance: 23 },
+  exploded: { y: 4.6, distance: 31 },
+  travel: { y: 4.4, distance: 26 },
+}
+
+function Dolly({ view }: { view: ExplorerView }) {
   const offset = useRef(new THREE.Vector3())
   useFrame(({ camera, controls }, delta) => {
     const orbit = controls as unknown as { target: THREE.Vector3; update: () => void } | null
     if (!orbit) return
-    orbit.target.y = THREE.MathUtils.damp(orbit.target.y, exploded ? 4.6 : 3.3, 3, delta)
+    orbit.target.y = THREE.MathUtils.damp(orbit.target.y, FRAMING[view].y, 3, delta)
     offset.current.copy(camera.position).sub(orbit.target)
-    offset.current.setLength(THREE.MathUtils.damp(offset.current.length(), exploded ? 31 : 23, 3, delta))
+    offset.current.setLength(THREE.MathUtils.damp(offset.current.length(), FRAMING[view].distance, 3, delta))
     camera.position.copy(orbit.target).add(offset.current)
     orbit.update()
   })
@@ -36,10 +44,10 @@ function Dolly({ exploded }: { exploded: boolean }) {
 
 type ExplorerSceneProps = {
   active: string
-  exploded: boolean
+  view: ExplorerView
 }
 
-export function ExplorerScene({ active, exploded }: ExplorerSceneProps) {
+export function ExplorerScene({ active, view }: ExplorerSceneProps) {
   const [interacted, setInteracted] = useState(false)
   const reduced = useReducedMotion()
   const part = EXPLORER_PARTS[active]
@@ -53,8 +61,13 @@ export function ExplorerScene({ active, exploded }: ExplorerSceneProps) {
       shadows
     >
       <Stage />
-      <CarouselModel explode={exploded ? 1 : 0} highlight={part?.nodes ?? null} ghostShell={!exploded && !!part?.ghost} />
-      <Dolly exploded={exploded} />
+      <CarouselModel
+        explode={view === 'exploded' ? 1 : 0}
+        lift={view === 'travel' ? 1 : 0}
+        highlight={part?.nodes ?? null}
+        ghostShell={view === 'assembled' && !!part?.ghost}
+      />
+      <Dolly view={view} />
       <OrbitControls
         makeDefault
         target={INITIAL_TARGET}

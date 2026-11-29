@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowsClockwise, BatteryCharging, Disc, Funnel, Gear, HandTap, LockKey, type Icon } from '@phosphor-icons/react'
 import { Reveal } from '../components/Reveal'
 import { Shell } from '../components/Shell'
-import { ExplorerScene } from '../three/ExplorerScene'
+import { ExplorerScene, type ExplorerView } from '../three/ExplorerScene'
 import { inside } from '../content'
 
 const PART_ICONS: Record<string, Icon> = {
@@ -16,9 +16,15 @@ const PART_ICONS: Record<string, Icon> = {
   bin: LockKey,
 }
 
+const VIEWS: { id: ExplorerView; label: string }[] = [
+  { id: 'assembled', label: 'Assembled' },
+  { id: 'exploded', label: 'Exploded' },
+  { id: 'travel', label: 'Travel' },
+]
+
 export function Explorer() {
   const [active, setActive] = useState('cassette')
-  const [exploded, setExploded] = useState(true)
+  const [view, setView] = useState<ExplorerView>('exploded')
 
   return (
     <section id="inside" className="home-section" aria-labelledby="inside-heading">
@@ -37,14 +43,13 @@ export function Explorer() {
           <Reveal className="min-w-0 lg:col-span-8">
             <Shell innerClassName="bg-paper-2">
               <div className="relative h-[520px] lg:h-[680px]">
-                <ExplorerScene active={active} exploded={exploded} />
+                <ExplorerScene active={active} view={view} />
                 <div className="explode-toggle" role="group" aria-label="View">
-                  <button type="button" aria-pressed={!exploded} onClick={() => setExploded(false)}>
-                    Assembled
-                  </button>
-                  <button type="button" aria-pressed={exploded} onClick={() => setExploded(true)}>
-                    Exploded
-                  </button>
+                  {VIEWS.map((option) => (
+                    <button key={option.id} type="button" aria-pressed={view === option.id} onClick={() => setView(option.id)}>
+                      {option.label}
+                    </button>
+                  ))}
                 </div>
                 <span className="scene-caption">From the engineering CAD</span>
               </div>

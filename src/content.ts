@@ -9,10 +9,9 @@ export const site = {
   contactEmail: 'matthew.flowerhill@gmail.com',
   contactPhone: { label: '(608) 448-5111', href: 'tel:6084485111' },
   nav: [
-    { label: 'Product', href: '#introducing' },
     { label: 'How it works', href: '#how-it-works' },
     { label: 'Inside', href: '#inside' },
-    { label: 'Safety', href: '#safety' },
+    { label: 'Compare', href: '#comparison' },
     { label: 'Team', href: '#team' },
   ],
   primaryCta: { label: 'Contact the team', href: '#contact' },
@@ -62,29 +61,6 @@ export const problem = {
   ],
 }
 
-export const introducing = {
-  heading: 'Meet Adhera Carousel.',
-  body: 'A mug-sized dispenser with a detachable 28-compartment cassette. A caregiver pre-sorts a week of doses. At each scheduled time the base lights up, speaks, and releases that dose into a cup only when the patient presses one large button.',
-  parts: [
-    {
-      icon: 'battery',
-      title: 'Cordless base',
-      body: 'USB-C charging and an 18650 battery pack designed for 48 hours or more. Carry it room to room, and keep going through a power cut.',
-    },
-    {
-      icon: 'carousel',
-      title: 'Travel cassette',
-      body: 'Lift the cassette out and it becomes a manual pillbox for a trip. When it is docked again, past doses are moved to the locked bin.',
-    },
-    {
-      icon: 'phone',
-      title: 'Caregiver app',
-      body: 'Guided filling, alerts for missed doses, jams and low battery, and a clear history, over Wi-Fi or through the phone by Bluetooth.',
-    },
-  ],
-  positioning: 'Designed as a one-time purchase. Local reminders and dispensing work without a subscription.',
-}
-
 export const howItWorks = {
   heading: 'From a filled cassette to a dose in the cup.',
   steps: [
@@ -122,14 +98,14 @@ export const howItWorks = {
       key: 'report',
       label: 'Report',
       title: 'Keep family informed',
-      body: 'Every event goes into a tamper-evident log and syncs to the caregiver app, with push alerts for missed doses, jams and low battery.',
+      body: 'Every event goes into a tamper-evident log and syncs to the caregiver app over Wi-Fi, or through the phone by Bluetooth, with alerts for missed doses, jams and low battery.',
     },
   ],
 }
 
 export const inside = {
   heading: 'Take it apart.',
-  sub: 'Drag to rotate. Select a part to see where it sits and what it does.',
+  sub: 'Drag to rotate. Switch views, or select a part to see what it does.',
   parts: [
     {
       id: 'cassette',
@@ -139,7 +115,7 @@ export const inside = {
     {
       id: 'knob',
       title: 'Travel knob',
-      body: 'Undocked, lift and turn the knob to open the next compartment by hand. The app says how many clicks to turn.',
+      body: 'Off the base, the cassette is a manual pillbox. Lift and turn the knob to open the next compartment; the app says how many clicks.',
     },
     {
       id: 'drive',
@@ -154,7 +130,7 @@ export const inside = {
     {
       id: 'console',
       title: 'Screen, button, voice',
-      body: 'A screen, one large illuminated button and a speaker. Wake word and commands are recognised offline on the device.',
+      body: 'A screen, one large illuminated button and a speaker. Voice commands are recognised offline on the device, and no audio is stored.',
     },
     {
       id: 'electronics',
@@ -166,35 +142,6 @@ export const inside = {
       title: 'Locked bin and cup',
       body: 'A removable cup for the due dose, and a key-locked drawer that collects missed doses.',
     },
-  ],
-}
-
-export const safety = {
-  heading: 'Only a button press can release a dose.',
-  sub: 'The release decision lives on the device, behind a physical press inside the dose window. Everything else can remind, report and schedule, but nothing else can dispense.',
-  flow: [
-    { key: 'schedule', label: 'Caregiver app', detail: 'Sets the schedule. Has no dispense command.' },
-    { key: 'cloud', label: 'Cloud and phone', detail: 'Relay signed messages. Cannot forge commands.' },
-    { key: 'core', label: 'Safety core', detail: 'Checks the dose window and every interlock.' },
-    { key: 'press', label: 'Patient press', detail: 'The only action that completes the release.' },
-  ],
-  promises: [
-    'No remote dispense command exists at any layer',
-    'Missed doses are diverted into a locked bin',
-    'Events are hash-chained, so gaps and edits show',
-    'Voice runs offline. No audio or transcripts are stored',
-  ],
-}
-
-export const specs = {
-  heading: 'Small enough to carry. Built to keep working.',
-  items: [
-    { value: 'Ø189 × 175', unit: 'mm', label: 'About the size of a large mug, around 1.4 kg' },
-    { value: '28', unit: 'doses', label: 'One week at four doses a day, in one cassette' },
-    { value: '48', unit: 'h+', label: 'Battery design runtime, with USB-C charging' },
-    { value: '3', unit: 'beams', label: 'Infrared beam pairs detect passage at the chute' },
-    { value: '0', unit: 'required fees', label: 'Local reminders and dispensing need no subscription' },
-    { value: '1,800+', unit: 'tests', label: 'Automated engineering tests across the full design' },
   ],
 }
 
