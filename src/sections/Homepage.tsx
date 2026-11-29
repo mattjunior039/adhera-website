@@ -3,8 +3,6 @@ import {
   ArrowUpRight,
   BatteryCharging,
   Bell,
-  Clock,
-  Copy,
   DeviceMobile,
   EnvelopeSimple,
   HandTap,
@@ -13,10 +11,8 @@ import {
   LockKey,
   Microphone,
   Phone,
-  Receipt,
   Suitcase,
   Tray,
-  Users,
   Waveform,
   type Icon,
 } from '@phosphor-icons/react'
@@ -27,7 +23,6 @@ import { problem, howItWorks, comparison, story, team, contact, site, footer } f
 import './homepage.css'
 import './carousel.css'
 
-const icons: Record<string, Icon> = { clock: Clock, copy: Copy, users: Users, receipt: Receipt }
 const number = (index: number) => String(index + 1).padStart(2, '0')
 
 function Section({ id, children, className = '' }: { id: string; children: ReactNode; className?: string }) {
@@ -88,23 +83,11 @@ export function Problem() {
           </a>
         </div>
       </div>
-      <div className="problem-reasons">
-        {problem.cards.map((item) => {
-          const Glyph = icons[item.icon]
-          return (
-            <article key={item.title}>
-              <Glyph size={28} weight="light" />
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </article>
-          )
-        })}
-      </div>
     </Section>
   )
 }
 
-const STEP_ICONS: Icon[] = [Tray, Bell, HandTap, Waveform, LockKey, DeviceMobile]
+const STEP_ICONS: Icon[] = [Tray, Bell, HandTap, DeviceMobile]
 
 export function HowItWorks() {
   const [active, setActive] = useState(0)
@@ -195,7 +178,6 @@ const EXTRA_ICONS: Record<string, Icon> = { lock: LockKey, travel: Suitcase, bat
 const COST_MAX = Math.max(...comparison.costs.map((c) => c.high ?? c.low))
 
 export function Comparison() {
-  const last = comparison.columns.length - 1
   return (
     <Section id="comparison">
       <Heading id="comparison" sub={comparison.sub}>
@@ -228,36 +210,6 @@ export function Comparison() {
         </ul>
       </Reveal>
 
-      <div className="comparison-scroll" role="region" aria-label="Feature comparison, scroll horizontally on smaller screens" tabIndex={0}>
-        <table className="comparison-table comparison-table-wide">
-          <caption className="sr-only">Feature comparison</caption>
-          <thead>
-            <tr>
-              <th scope="col">
-                <span className="sr-only">Feature</span>
-              </th>
-              {comparison.columns.map((column, i) => (
-                <th className={i === last ? 'adhera-column' : ''} scope="col" key={column}>
-                  {i === last && <span className="brand-dot" />}
-                  {column}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {comparison.rows.map((row) => (
-              <tr key={row.label}>
-                <th scope="row">{row.label}</th>
-                {row.values.map((value, i) => (
-                  <td className={i === last ? 'adhera-column' : ''} key={i}>
-                    {value}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
 
       <div className="extras">
         <h3>{comparison.extrasTitle}</h3>

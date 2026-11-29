@@ -175,79 +175,6 @@ function PressStep() {
   )
 }
 
-function SenseStep() {
-  const reduced = useReducedMotion()
-  const beams = [118, 134, 150]
-  return (
-    <svg viewBox="0 0 400 290" className="dg-svg" aria-hidden="true">
-      <path d="M130 40 L270 40 L214 104 L214 170 L186 170 L186 104 Z" className="dg-funnel" />
-      {beams.map((y) => (
-        <g key={y}>
-          <circle cx="170" cy={y} r="4" className="dg-emitter" />
-          <circle cx="230" cy={y} r="4" className="dg-emitter" />
-          <line x1="176" y1={y} x2="224" y2={y} className="dg-beam" />
-        </g>
-      ))}
-      <motion.ellipse
-        cx="200"
-        rx="5"
-        ry="9"
-        className="dg-pill"
-        initial={false}
-        animate={reduced ? { cy: 134 } : { cy: [52, 92, 134, 176, 214], opacity: [0, 1, 1, 1, 0] }}
-        transition={reduced ? { duration: 0 } : { duration: 2.2, repeat: Infinity, repeatDelay: 0.8, ease: 'easeIn' }}
-      />
-      <path d="M160 206 L240 206 L232 262 L168 262 Z" className="dg-cup" />
-      <text x="248" y="122" className="dg-label">
-        3 IR BEAMS
-      </text>
-      <text x="248" y="240" className="dg-label">
-        CUP
-      </text>
-      <g className="dg-chip" transform="translate(252 150)">
-        <rect width="128" height="40" rx="20" />
-        <circle cx="20" cy="20" r="5" className="dg-chip-dot" />
-        <text x="34" y="17" className="dg-chip-title">
-          Passage detected
-        </text>
-        <text x="34" y="30" className="dg-chip-sub">
-          not identity or intake
-        </text>
-      </g>
-      <text x="16" y="22" className="dg-mono">
-        SECTION THROUGH THE CHUTE
-      </text>
-    </svg>
-  )
-}
-
-function ProtectStep() {
-  return (
-    <svg viewBox="0 0 400 290" className="dg-svg" aria-hidden="true">
-      <path d="M176 36 L224 36 L214 92 L186 92 Z" className="dg-funnel" />
-      <circle cx="200" cy="112" r="5" className="dg-pivot" />
-      <line x1="200" y1="112" x2="236" y2="138" className="dg-flap" />
-      <path d="M200 96 L132 176" className="dg-path-muted" />
-      <path d="M200 100 L270 176" className="dg-path" />
-      <path d="M96 182 L168 182 L160 250 L104 250 Z" className="dg-cup" />
-      <rect x="232" y="182" width="96" height="70" rx="6" className="dg-bin" />
-      <g transform="translate(266 202)" className="dg-lock">
-        <rect x="0" y="12" width="28" height="22" rx="4" />
-        <path d="M6 12 V6 A8 8 0 0 1 22 6 V12" />
-      </g>
-      <text x="132" y="272" textAnchor="middle" className="dg-label">
-        CUP
-      </text>
-      <text x="280" y="272" textAnchor="middle" className="dg-label dg-label-accent">
-        LOCKED BIN
-      </text>
-      <text x="16" y="22" className="dg-mono">
-        WINDOW CLOSED · DOSE DIVERTED
-      </text>
-    </svg>
-  )
-}
-
 function ReportStep() {
   const items = [
     { icon: CheckCircle, title: 'Morning dose released', meta: '8:04 AM · passage detected', tone: 'ok' },
@@ -293,10 +220,6 @@ export function StepDiagram({ step }: { step: string }) {
       return <AlertStep />
     case 'press':
       return <PressStep />
-    case 'sense':
-      return <SenseStep />
-    case 'protect':
-      return <ProtectStep />
     default:
       return <ReportStep />
   }

@@ -35,28 +35,6 @@ export const problem = {
     href: 'https://iris.who.int/handle/10665/42682',
   },
   stat: { value: '~50%', caption: 'of people on long-term medication do not take it as prescribed' },
-  cards: [
-    {
-      icon: 'clock',
-      title: 'Forgotten doses',
-      body: 'A morning dose slips by. A plastic weekly box cannot remind anyone, and nobody notices until later.',
-    },
-    {
-      icon: 'copy',
-      title: 'Doses taken twice',
-      body: 'Was it taken already? With every compartment open, a second dose is one uncertain moment away.',
-    },
-    {
-      icon: 'users',
-      title: 'Caregivers far away',
-      body: 'Adult children supporting a parent from across town often fall back on daily check-in calls.',
-    },
-    {
-      icon: 'receipt',
-      title: 'Monthly fees that never end',
-      body: 'Connected dispensers often cost $30 to $50 every month, out of reach for many fixed-income households.',
-    },
-  ],
 }
 
 export const howItWorks = {
@@ -78,25 +56,13 @@ export const howItWorks = {
       key: 'press',
       label: 'Press',
       title: 'Press to release',
-      body: 'One press of the 35 mm button inside the dose window turns the carousel the final 12 degrees. No app, cloud or voice command can do this.',
-    },
-    {
-      key: 'sense',
-      label: 'Sense',
-      title: 'Detect passage',
-      body: 'Three infrared beams watch the chute as pills fall into the cup. They detect passage, not which pill it was or whether it was swallowed.',
-    },
-    {
-      key: 'protect',
-      label: 'Protect',
-      title: 'Lock away missed doses',
-      body: 'A dose that is missed or late is never left in the cup. It is diverted into a locked bin that only a caregiver can open.',
+      body: 'One press of the big button inside the dose window turns the carousel the final 12 degrees, and three infrared beams detect the dose passing into the cup. No app, cloud or voice command can release a dose.',
     },
     {
       key: 'report',
       label: 'Report',
-      title: 'Keep family informed',
-      body: 'Every event goes into a tamper-evident log and syncs to the caregiver app over Wi-Fi, or through the phone by Bluetooth, with alerts for missed doses, jams and low battery.',
+      title: 'Lock away misses, alert family',
+      body: 'A missed dose is never left in the cup; it goes into a locked bin. Every event syncs to the caregiver app over Wi-Fi, or through the phone by Bluetooth, with alerts for missed doses, jams and low battery.',
     },
   ],
 }
@@ -108,12 +74,7 @@ export const inside = {
     {
       id: 'cassette',
       title: 'Carousel cassette',
-      body: '28 dose compartments plus a solid home sector, on 12-degree steps. Detachable, with an NFC identity tag.',
-    },
-    {
-      id: 'knob',
-      title: 'Travel knob',
-      body: 'Off the base, the cassette is a manual pillbox. Lift and turn the knob to open the next compartment; the app says how many clicks.',
+      body: '28 dose compartments on 12-degree steps, with an NFC identity tag. Lift it off and turn the knob to use it as a travel pillbox.',
     },
     {
       id: 'drive',
@@ -122,23 +83,13 @@ export const inside = {
     },
     {
       id: 'chute',
-      title: 'Chute and beams',
-      body: 'A low-friction chute with three infrared beam pairs at the throat, then a diverter that sends each dose to the cup or the bin.',
-    },
-    {
-      id: 'console',
-      title: 'Screen, button, voice',
-      body: 'A screen, one large illuminated button and a speaker. Voice commands are recognised offline on the device, and no audio is stored.',
+      title: 'Chute, cup and locked bin',
+      body: 'Three infrared beam pairs watch the chute. A diverter sends each dose to the cup, or a missed one to the key-locked bin.',
     },
     {
       id: 'electronics',
       title: 'Safety core and battery',
-      body: 'An ESP32-S3 holds the only authority to release a dose. A 21.6 Wh battery pack powers it for 48 hours or more.',
-    },
-    {
-      id: 'bin',
-      title: 'Locked bin and cup',
-      body: 'A removable cup for the due dose, and a key-locked drawer that collects missed doses.',
+      body: 'An ESP32-S3 behind the big button holds the only authority to release a dose. A 21.6 Wh battery runs it for 48 hours or more.',
     },
   ],
 }
@@ -156,12 +107,6 @@ export const comparison = {
     { name: 'Adhera Carousel', low: 249, value: '$249', detail: 'Target price, no required subscription', alerts: true, ours: true },
     { name: 'LiveFine 28-day', low: 90, value: '$90', detail: '$89.99 device, alarm only', alerts: false },
   ],
-  columns: ['Hero', 'e-pill MedSmart PLUS', 'LiveFine 28-day', 'Adhera Carousel'],
-  rows: [
-    { label: 'How you pay', values: ['Monthly plan, 12-month minimum on lower rates', 'Device purchase', 'Device purchase', 'One-time purchase'] },
-    { label: 'Caregiver alerts', values: ['App alerts over Wi-Fi', 'Phone call through a phone jack', 'None on this model', 'App alerts over Wi-Fi, or relayed by phone over Bluetooth'] },
-    { label: 'Access to pills', values: ['Passcode protection', 'Tamper resistant', 'Key-locked lid', 'Locked until a button press in the dose window'] },
-  ],
   extrasTitle: 'Also built into Adhera Carousel',
   extras: [
     { icon: 'lock', text: 'Missed doses go to a locked bin' },
@@ -177,8 +122,7 @@ export const story = {
   heading: 'Why we built it.',
   paragraphs: [
     'We watched our grandmother manage a weekly organizer on her own. Some days we simply did not know whether she had taken her medication, and a phone call was the only way to find out.',
-    'Our first prototype, PillBox, added a camera to a familiar organizer. Building it, and talking with pharmacists and families, taught us how much the moment of taking a dose matters: the reminder, the access, and what happens when a dose is missed.',
-    'Adhera Carousel is the result: one button for the patient, a clear picture for the family, and no monthly bill.',
+    'So we built Adhera Carousel: one button for the patient, a clear picture for the family, and no monthly bill.',
   ],
 }
 

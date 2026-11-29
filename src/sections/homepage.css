@@ -62,26 +62,6 @@
 .problem-stat svg {
   flex-shrink:0
 }
-.problem-reasons {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:36px;
-  margin-top:72px;
-  padding-top:32px;
-  border-top:1px solid var(--color-line)
-}
-.problem-reasons svg {
-  color:var(--color-accent);
-  margin-bottom:26px
-}
-.problem-reasons h3 {
-  font-size:19px;
-  margin-bottom:12px
-}
-.problem-reasons p {
-  font-size:14px;
-  color:var(--color-muted)
-}
 .workflow-layout {
   display:grid;
   grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
@@ -196,55 +176,6 @@
   margin-left:auto;
   font:10px var(--font-mono);
   color:var(--color-muted)
-}
-.comparison-scroll {
-  margin-top:40px;
-  overflow-x:auto;
-  border-radius:0
-}
-.comparison-table {
-  width:100%;
-  min-width:740px;
-  border-collapse:collapse;
-  text-align:left;
-  font-size:14px
-}
-.comparison-table th,.comparison-table td {
-  padding:24px;
-  border-bottom:1px solid var(--color-line);
-  width:25%;
-  vertical-align:top
-}
-.comparison-table thead th {
-  font-size:17px;
-  font-weight:500;
-  padding-top:28px;
-  padding-bottom:28px
-}
-.comparison-table thead th:first-child {
-  font-size:11px;
-  font-family:var(--font-mono);
-  font-weight:400;
-  color:var(--color-muted)
-}
-.comparison-table tbody th {
-  font-weight:500
-}
-.comparison-table td {
-  color:var(--color-muted);
-  line-height:1.6
-}
-.comparison-table .adhera-column {
-  background:var(--color-accent-soft);
-  color:var(--color-accent-strong)
-}
-.brand-dot {
-  display:inline-block;
-  width:10px;
-  height:10px;
-  border-radius:50%;
-  background:var(--color-accent);
-  margin-right:10px
 }
 .story-section {
   background:#e9ece5;
@@ -406,9 +337,6 @@
 .problem-stat {
   padding-left:28px
 }
-.problem-reasons {
-  grid-template-columns:repeat(2,1fr)
-}
 .workflow-layout {
   gap:40px
 }
@@ -454,16 +382,6 @@
 .problem-stat strong {
   font-size:100px
 }
-.problem-reasons {
-  gap:28px 20px;
-  margin-top:40px
-}
-.problem-reasons h3 {
-  font-size:17px
-}
-.problem-reasons p {
-  font-size:13px
-}
 .workflow-layout {
   margin-top:40px
 }
@@ -487,12 +405,6 @@
 }
 .visual-caption>span:last-child {
   font-size:8px
-}
-.comparison-scroll {
-  margin-top:16px
-}
-.comparison-table th,.comparison-table td {
-  padding:20px 16px
 }
 .story-mark {
   margin-top:28px;

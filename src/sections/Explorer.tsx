@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowsClockwise, BatteryCharging, Disc, Funnel, Gear, HandTap, LockKey, type Icon } from '@phosphor-icons/react'
+import { BatteryCharging, Disc, Funnel, Gear, type Icon } from '@phosphor-icons/react'
 import { Reveal } from '../components/Reveal'
 import { Shell } from '../components/Shell'
 import type { ExplorerView } from '../three/ExplorerScene'
@@ -8,12 +8,9 @@ import { inside } from '../content'
 
 const PART_ICONS: Record<string, Icon> = {
   cassette: Disc,
-  knob: ArrowsClockwise,
   drive: Gear,
   chute: Funnel,
-  console: HandTap,
   electronics: BatteryCharging,
-  bin: LockKey,
 }
 
 const ExplorerScene = lazy(() => import('../three/ExplorerScene').then((m) => ({ default: m.ExplorerScene })))

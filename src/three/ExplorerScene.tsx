@@ -8,13 +8,10 @@ import { Stage } from './Stage'
 import { CarouselModel } from './CarouselModel'
 
 const EXPLORER_PARTS: Record<string, { nodes: string[]; ghost?: boolean }> = {
-  cassette: { nodes: ['Tray', 'Rotor', 'Lid', 'Shutter', 'Hub'] },
-  knob: { nodes: ['Knob'] },
+  cassette: { nodes: ['Tray', 'Rotor', 'Lid', 'Shutter', 'Hub', 'Knob'] },
   drive: { nodes: ['Drive'], ghost: true },
-  chute: { nodes: ['Chute'], ghost: true },
-  console: { nodes: ['Screen', 'Button'] },
-  electronics: { nodes: ['Electronics'], ghost: true },
-  bin: { nodes: ['Drawer', 'Cup'] },
+  chute: { nodes: ['Chute', 'Cup', 'Drawer'], ghost: true },
+  electronics: { nodes: ['Electronics', 'Button'], ghost: true },
 }
 
 const INITIAL_TARGET: [number, number, number] = [0, 4.6, 0]
