@@ -19,7 +19,9 @@ for part in shell deck tray rotor lid shutter hub knob screen button cup drawer 
 done
 rm "$CAD/_web_export.scad"
 
-python3 build_glb.py "$OUT" ../../public/models/adhera-carousel.glb
+python3 build_glb.py "$OUT" "$OUT/carousel.glb"
+# meshopt compression: ~5 MB -> ~0.65 MB. drei's useGLTF decodes it.
+npx gltfpack@0.22.0 -i "$OUT/carousel.glb" -o ../../public/models/adhera-carousel.glb -cc -kn -km
 ```
 
 The rotor takes the longest to render (several minutes). Units are 1 scene unit = 25 mm, Y up,

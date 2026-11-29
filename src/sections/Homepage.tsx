@@ -9,6 +9,7 @@ import {
   EnvelopeSimple,
   HandTap,
   Info,
+  LinkedinLogo,
   LockKey,
   Microphone,
   Phone,
@@ -29,11 +30,10 @@ import './carousel.css'
 const icons: Record<string, Icon> = { clock: Clock, copy: Copy, users: Users, receipt: Receipt }
 const number = (index: number) => String(index + 1).padStart(2, '0')
 
-function Section({ id, label, children, className = '' }: { id: string; label?: string; children: ReactNode; className?: string }) {
+function Section({ id, children, className = '' }: { id: string; children: ReactNode; className?: string }) {
   return (
     <section id={id} className={`home-section ${className}`} aria-labelledby={`${id}-heading`}>
       <div className="home-container">
-        {label && <div className="eyebrow">{label}</div>}
         {children}
       </div>
     </section>
@@ -116,7 +116,7 @@ export function HowItWorks() {
   const labelTransition = { duration: reduceMotion ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] as const }
 
   return (
-    <Section id="how-it-works" label="How it works">
+    <Section id="how-it-works">
       <Heading id="how-it-works">{howItWorks.heading}</Heading>
       <div className="workflow-layout">
         <div className="workflow-steps">
@@ -197,7 +197,7 @@ const COST_MAX = Math.max(...comparison.costs.map((c) => c.high ?? c.low))
 export function Comparison() {
   const last = comparison.columns.length - 1
   return (
-    <Section id="comparison" label="How it compares">
+    <Section id="comparison">
       <Heading id="comparison" sub={comparison.sub}>
         {comparison.heading}
       </Heading>
@@ -280,7 +280,7 @@ export function Comparison() {
 
 export function Story() {
   return (
-    <Section id="story" label="Our story" className="story-section">
+    <Section id="story" className="story-section">
       <div className="story-layout">
         <div>
           <Heading id="story">{story.heading}</Heading>
@@ -303,7 +303,7 @@ export function Story() {
 
 export function Team() {
   return (
-    <Section id="team" label="People">
+    <Section id="team">
       <Heading id="team">{team.heading}</Heading>
       <div className="team-grid">
         {team.members.map((member, i) => (
@@ -311,7 +311,12 @@ export function Team() {
             <div className="team-portrait">
               <img src={`${import.meta.env.BASE_URL}${member.photo}`} alt={member.name} loading="lazy" />
             </div>
-            <h3>{member.name}</h3>
+            <h3>
+              <a className="team-link" href={member.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} on LinkedIn`}>
+                {member.name}
+                <LinkedinLogo size={18} weight="fill" aria-hidden="true" />
+              </a>
+            </h3>
             <p>{member.role}</p>
           </article>
         ))}
@@ -326,7 +331,7 @@ export function Team() {
 
 export function Contact() {
   return (
-    <Section id="contact" label="Community & Contact" className="contact-section">
+    <Section id="contact" className="contact-section">
       <div className="contact-layout">
         <Heading id="contact" sub={contact.sub}>
           {contact.heading}

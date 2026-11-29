@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowsClockwise, BatteryCharging, Disc, Funnel, Gear, HandTap, LockKey, type Icon } from '@phosphor-icons/react'
 import { Reveal } from '../components/Reveal'
 import { Shell } from '../components/Shell'
-import { ExplorerScene, type ExplorerView } from '../three/ExplorerScene'
+import type { ExplorerView } from '../three/ExplorerScene'
 import { inside } from '../content'
 
 const PART_ICONS: Record<string, Icon> = {
@@ -15,6 +15,8 @@ const PART_ICONS: Record<string, Icon> = {
   electronics: BatteryCharging,
   bin: LockKey,
 }
+
+const ExplorerScene = lazy(() => import('../three/ExplorerScene').then((m) => ({ default: m.ExplorerScene })))
 
 const VIEWS: { id: ExplorerView; label: string }[] = [
   { id: 'assembled', label: 'Assembled' },
@@ -29,7 +31,6 @@ export function Explorer() {
   return (
     <section id="inside" className="home-section" aria-labelledby="inside-heading">
       <div className="home-container">
-        <div className="eyebrow">Inside</div>
         <Reveal>
           <h2 id="inside-heading" className="section-heading">
             {inside.heading}
@@ -43,7 +44,9 @@ export function Explorer() {
           <Reveal className="min-w-0 lg:col-span-8">
             <Shell innerClassName="bg-paper-2">
               <div className="relative h-[520px] lg:h-[680px]">
-                <ExplorerScene active={active} view={view} />
+                <Suspense fallback={null}>
+                  <ExplorerScene active={active} view={view} />
+                </Suspense>
                 <div className="explode-toggle" role="group" aria-label="View">
                   {VIEWS.map((option) => (
                     <button key={option.id} type="button" aria-pressed={view === option.id} onClick={() => setView(option.id)}>

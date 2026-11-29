@@ -131,8 +131,11 @@ export function CarouselModel({
     const result: Record<string, { group: THREE.Group; material: THREE.MeshPhysicalMaterial; dir: THREE.Vector3; base: MaterialSpec }> = {}
     gltf.scene.updateMatrixWorld(true)
     gltf.scene.traverse((object) => {
-      if (!(object instanceof THREE.Mesh) || !MATERIALS[object.name]) return
-      const spec = MATERIALS[object.name]
+      if (!(object instanceof THREE.Mesh)) return
+      // gltfpack keeps part names on the parent node; uncompressed exports name the mesh itself.
+      const name = MATERIALS[object.name] ? object.name : (object.parent?.name ?? '')
+      const spec = MATERIALS[name]
+      if (!spec) return
       const material = new THREE.MeshPhysicalMaterial({
         color: spec.color,
         roughness: spec.roughness ?? 0.5,
@@ -145,17 +148,19 @@ export function CarouselModel({
         side: spec.opacity !== undefined ? THREE.DoubleSide : THREE.FrontSide,
       })
       const mesh = new THREE.Mesh(object.geometry, material)
+      // Compressed (quantized) meshes carry a dequantizing transform; keep it.
+      object.matrixWorld.decompose(mesh.position, mesh.quaternion, mesh.scale)
       mesh.castShadow = spec.opacity === undefined
       mesh.receiveShadow = true
       mesh.renderOrder = spec.opacity !== undefined ? 2 : 0
       const group = new THREE.Group()
-      group.name = object.name
+      group.name = name
       group.add(mesh)
       const box = new THREE.Box3().setFromObject(object)
       const center = box.getCenter(new THREE.Vector3())
       const dir = new THREE.Vector3(center.x, 0, center.z)
       if (dir.lengthSq() > 1e-4) dir.normalize()
-      result[object.name] = { group, material, dir, base: spec }
+      result[name] = { group, material, dir, base: spec }
     })
     return result
   }, [gltf.scene])

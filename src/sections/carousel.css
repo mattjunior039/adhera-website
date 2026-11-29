@@ -1,6 +1,11 @@
 /* Adhera Carousel additions. Tokens come from index.css (@theme). */
 
 /* ---------- Hero ---------- */
+.hero-atmosphere {
+  background:
+    radial-gradient(55% 65% at 76% 48%, #b9d6cb 0%, rgb(185 214 203 / 0) 70%),
+    radial-gradient(45% 55% at 8% 0%, #dfe8e3 0%, rgb(223 232 227 / 0) 70%);
+}
 .hero-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -170,6 +175,11 @@
 .comparison-table-wide tbody th,
 .comparison-table-wide thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--color-paper); }
 .comparison-note { margin-top: 18px; font-size: 12px; color: var(--color-muted); }
+
+/* ---------- Team ---------- */
+.team-link { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: color 200ms ease-out; }
+.team-link svg { color: #0a66c2; flex-shrink: 0; }
+.team-link:hover { color: var(--color-accent); }
 
 /* ---------- Footer ---------- */
 .footer-disclaimer {

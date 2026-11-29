@@ -185,9 +185,9 @@ export const story = {
 export const team = {
   heading: 'The team.',
   members: [
-    { name: 'Matthew Flowerhill', role: 'Software and AI Engineer', photo: 'team-matthew.png' },
-    { name: 'Neil Gupta', role: 'Hardware & IoT Integration', photo: 'team-neil.png' },
-    { name: 'Ved Gandhi', role: 'Product Manager', photo: 'team-ved.png' },
+    { name: 'Matthew Flowerhill', role: 'Software and AI Engineer', photo: 'team-matthew.jpg', linkedin: 'https://www.linkedin.com/in/matthew-flowerhill-82647a429' },
+    { name: 'Neil Gupta', role: 'Hardware & IoT Integration', photo: 'team-neil.jpg', linkedin: 'https://www.linkedin.com/in/neil-gupta-a85a51430' },
+    { name: 'Ved Gandhi', role: 'Product Manager', photo: 'team-ved.jpg', linkedin: 'https://www.linkedin.com/in/ved-gandhi-710622348' },
   ],
   collective:
     'Our team brings experience across healthcare, machine learning, software development, and medical-data environments, including internships and research work with organizations such as Kaiser Permanente, Cedars-Sinai Medical Center, the University of Cambridge, and UCLA.',

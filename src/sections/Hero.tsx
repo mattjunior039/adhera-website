@@ -1,10 +1,12 @@
+import { lazy, Suspense } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { ShaderGradient, ShaderGradientCanvas } from '@shadergradient/react'
 import { Button } from '../components/Button'
-import { HeroScene } from '../three/HeroScene'
 import { hero, site } from '../content'
 
 const EASE = [0.22, 1, 0.36, 1] as const
+
+// three.js loads as its own chunk so the headline paints before the 3D is ready.
+const HeroScene = lazy(() => import('../three/HeroScene').then((m) => ({ default: m.HeroScene })))
 
 export function Hero() {
   const reduced = useReducedMotion()
@@ -17,24 +19,6 @@ export function Hero() {
   return (
     <section id="product" className="product-hero relative min-h-[100dvh] overflow-hidden px-5 md:px-8">
       <div className="hero-atmosphere pointer-events-none absolute inset-0">
-        <ShaderGradientCanvas style={{ position: 'absolute', inset: 0 }} pointerEvents="none" pixelDensity={1.2} fov={45} lazyLoad>
-          <ShaderGradient
-            type="waterPlane"
-            animate={reduced ? 'off' : 'on'}
-            uSpeed={0.12}
-            uStrength={1.6}
-            uDensity={1.1}
-            uFrequency={3.5}
-            cDistance={3.2}
-            cPolarAngle={90}
-            lightType="3d"
-            brightness={1.2}
-            grain="on"
-            color1="#e7ece8"
-            color2="#f3f4f1"
-            color3="#b9d6cb"
-          />
-        </ShaderGradientCanvas>
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-paper" />
 
@@ -67,7 +51,9 @@ export function Hero() {
 
         <div className="hero-object col-span-12 lg:col-span-7">
           <div className="relative aspect-[4/3] min-h-[420px] w-full lg:min-h-[640px]">
-            <HeroScene />
+            <Suspense fallback={null}>
+              <HeroScene />
+            </Suspense>
           </div>
         </div>
       </div>
