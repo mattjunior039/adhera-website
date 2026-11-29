@@ -14,10 +14,10 @@ export default function App() {
         <Hero />
         <Problem />
         <HowItWorks />
-        <Explorer />
-        <Comparison />
         <Story />
         <Team />
+        <Explorer />
+        <Comparison />
         <Contact />
       </main>
       <Footer />

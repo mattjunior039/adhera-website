@@ -10,9 +10,9 @@ export const site = {
   contactPhone: { label: '(608) 448-5111', href: 'tel:6084485111' },
   nav: [
     { label: 'How it works', href: '#how-it-works' },
+    { label: 'Team', href: '#team' },
     { label: 'Inside', href: '#inside' },
     { label: 'Compare', href: '#comparison' },
-    { label: 'Team', href: '#team' },
   ],
   primaryCta: { label: 'Contact the team', href: '#contact' },
   secondaryCta: { label: 'See how it works', href: '#how-it-works' },
