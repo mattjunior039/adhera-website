@@ -1,86 +1,93 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Camera, Cpu, Lightbulb, Magnet, Plug, SquaresFour, type Icon } from '@phosphor-icons/react'
+import { ArrowsClockwise, BatteryCharging, Disc, Funnel, Gear, HandTap, LockKey, type Icon } from '@phosphor-icons/react'
 import { Reveal } from '../components/Reveal'
 import { Shell } from '../components/Shell'
 import { ExplorerScene } from '../three/ExplorerScene'
-import { explorer } from '../content'
+import { inside } from '../content'
 
-const HOTSPOT_ICONS: Record<string, Icon> = {
-  camera: Camera,
-  compartments: SquaresFour,
-  processor: Cpu,
-  lights: Lightbulb,
-  lid: Magnet,
-  power: Plug,
+const PART_ICONS: Record<string, Icon> = {
+  cassette: Disc,
+  knob: ArrowsClockwise,
+  drive: Gear,
+  chute: Funnel,
+  console: HandTap,
+  electronics: BatteryCharging,
+  bin: LockKey,
 }
 
 export function Explorer() {
-  const [active, setActive] = useState('camera')
+  const [active, setActive] = useState('cassette')
+  const [exploded, setExploded] = useState(true)
 
   return (
-    <section id="technology" className="relative px-5 py-24 md:px-8 md:py-36">
-      <div className="mx-auto max-w-[1320px]">
+    <section id="inside" className="home-section" aria-labelledby="inside-heading">
+      <div className="home-container">
+        <div className="eyebrow">Inside</div>
         <Reveal>
-          <h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.035em] text-ink md:text-6xl">
-            {explorer.heading}
+          <h2 id="inside-heading" className="section-heading">
+            {inside.heading}
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="mt-5 max-w-[60ch] leading-relaxed text-muted">{explorer.sub}</p>
+          <p className="section-intro">{inside.sub}</p>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-12 gap-10 lg:gap-16">
-          <Reveal className="col-span-12 lg:col-span-8">
+        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+          <Reveal className="min-w-0 lg:col-span-8">
             <Shell innerClassName="bg-paper-2">
-              <div className="h-[560px] lg:h-[680px]">
-                <ExplorerScene active={active} onSelect={setActive} />
+              <div className="relative h-[520px] lg:h-[680px]">
+                <ExplorerScene active={active} exploded={exploded} />
+                <div className="explode-toggle" role="group" aria-label="View">
+                  <button type="button" aria-pressed={!exploded} onClick={() => setExploded(false)}>
+                    Assembled
+                  </button>
+                  <button type="button" aria-pressed={exploded} onClick={() => setExploded(true)}>
+                    Exploded
+                  </button>
+                </div>
+                <span className="scene-caption">From the engineering CAD</span>
               </div>
             </Shell>
           </Reveal>
 
-          <div className="col-span-12 lg:col-span-4">
+          <div className="min-w-0 lg:col-span-4">
             <div className="flex flex-col">
-              {explorer.hotspots.map((hotspot) => {
-                const Icon = HOTSPOT_ICONS[hotspot.id]
-                const isActive = active === hotspot.id
+              {inside.parts.map((part) => {
+                const Glyph = PART_ICONS[part.id]
+                const isActive = active === part.id
                 return (
-                  <motion.div key={hotspot.id} layout className="border-t border-line">
+                  <div key={part.id} className="border-t border-line">
                     <button
                       type="button"
-                      onClick={() => setActive(hotspot.id)}
-                      className="flex w-full items-center gap-4 py-5 text-left"
+                      aria-expanded={isActive}
+                      onClick={() => setActive(part.id)}
+                      className="flex w-full cursor-pointer items-center gap-4 py-4 text-left"
                     >
                       <span
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${
                           isActive ? 'bg-ink text-paper' : 'bg-accent-soft text-accent'
                         }`}
                       >
-                        <Icon size={20} weight="light" />
+                        <Glyph size={20} weight="light" />
                       </span>
-                      <span
-                        className={`text-base font-medium transition-colors duration-300 ${
-                          isActive ? 'text-ink' : 'text-ink-2'
-                        }`}
-                      >
-                        {hotspot.title}
-                      </span>
+                      <span className={`text-base font-medium transition-colors duration-300 ${isActive ? 'text-ink' : 'text-ink-2'}`}>{part.title}</span>
                     </button>
                     <AnimatePresence initial={false}>
                       {isActive && (
-                        <motion.p
+                        <motion.div
                           key="body"
-                          initial={{ opacity: 0, y: -6 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -6 }}
-                          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                          className="max-w-[46ch] pb-6 pl-14 leading-relaxed text-muted"
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
                         >
-                          {hotspot.body}
-                        </motion.p>
+                          <p className="max-w-[46ch] pb-5 pl-14 text-[15px] leading-relaxed text-muted">{part.body}</p>
+                        </motion.div>
                       )}
                     </AnimatePresence>
-                  </motion.div>
+                  </div>
                 )
               })}
               <div className="border-t border-line" />

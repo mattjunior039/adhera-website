@@ -1,65 +1,71 @@
-import { useState } from 'react'
-import { Html, OrbitControls } from '@react-three/drei'
+import { useRef, useState } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { OrbitControls } from '@react-three/drei'
+import * as THREE from 'three'
 import { useReducedMotion } from 'motion/react'
 import { SceneCanvas } from './SceneCanvas'
 import { Stage } from './Stage'
-import { OrganizerModel } from './OrganizerModel'
-import { explorer } from '../content'
+import { CarouselModel } from './CarouselModel'
 
-type ExplorerSceneProps = {
-  active: string | null
-  onSelect: (id: string) => void
+const EXPLORER_PARTS: Record<string, { nodes: string[]; ghost?: boolean }> = {
+  cassette: { nodes: ['Tray', 'Rotor', 'Lid', 'Shutter', 'Hub'] },
+  knob: { nodes: ['Knob'] },
+  drive: { nodes: ['Drive'], ghost: true },
+  chute: { nodes: ['Chute'], ghost: true },
+  console: { nodes: ['Screen', 'Button'] },
+  electronics: { nodes: ['Electronics'], ghost: true },
+  bin: { nodes: ['Drawer', 'Cup'] },
 }
 
-export function ExplorerScene({ active, onSelect }: ExplorerSceneProps) {
+const INITIAL_TARGET: [number, number, number] = [0, 4.6, 0]
+
+// Keeps the user's orbit direction but eases the distance and target height to frame each view.
+function Dolly({ exploded }: { exploded: boolean }) {
+  const offset = useRef(new THREE.Vector3())
+  useFrame(({ camera, controls }, delta) => {
+    const orbit = controls as unknown as { target: THREE.Vector3; update: () => void } | null
+    if (!orbit) return
+    orbit.target.y = THREE.MathUtils.damp(orbit.target.y, exploded ? 4.6 : 3.3, 3, delta)
+    offset.current.copy(camera.position).sub(orbit.target)
+    offset.current.setLength(THREE.MathUtils.damp(offset.current.length(), exploded ? 31 : 23, 3, delta))
+    camera.position.copy(orbit.target).add(offset.current)
+    orbit.update()
+  })
+  return null
+}
+
+type ExplorerSceneProps = {
+  active: string
+  exploded: boolean
+}
+
+export function ExplorerScene({ active, exploded }: ExplorerSceneProps) {
   const [interacted, setInteracted] = useState(false)
   const reduced = useReducedMotion()
+  const part = EXPLORER_PARTS[active]
 
   return (
     <SceneCanvas
       className="h-full w-full"
       dpr={[1, 1.75]}
-      camera={{ position: [14, 11, 17], fov: 38 }}
-      onCreated={({ camera }) => camera.lookAt(0, 0.5, 0)}
+      camera={{ position: [15, 15.5, 24], fov: 32 }}
       gl={{ alpha: true, antialias: true }}
       shadows
     >
       <Stage />
-      <OrganizerModel
-        lidOpen={0.9}
-        highlight={active}
-        renderHotspot={(id) => {
-          const hotspot = explorer.hotspots.find((item) => item.id === id)
-          const isActive = active === id
-          return (
-            <Html center distanceFactor={8} zIndexRange={[20, 0]}>
-              <button
-                type="button"
-                onClick={() => onSelect(id)}
-                aria-label={hotspot?.title}
-                className={`group relative flex h-7 w-7 items-center justify-center rounded-full ring-1 ring-line backdrop-blur-sm transition-colors duration-300 ${
-                  isActive ? 'bg-ink' : 'bg-paper/90 hover:bg-surface'
-                }`}
-              >
-                <span className={`h-1.5 w-1.5 rounded-full ${isActive ? 'bg-accent-soft' : 'bg-accent'}`} />
-                <span className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-xs font-medium text-paper opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                  {hotspot?.title}
-                </span>
-              </button>
-            </Html>
-          )
-        }}
-      />
+      <CarouselModel explode={exploded ? 1 : 0} highlight={part?.nodes ?? null} ghostShell={!exploded && !!part?.ghost} />
+      <Dolly exploded={exploded} />
       <OrbitControls
-        target={[0, 0.5, 0]}
-        enableZoom
+        makeDefault
+        target={INITIAL_TARGET}
+        enableZoom={false}
         enablePan={false}
-        minDistance={12}
-        maxDistance={30}
-        minPolarAngle={0.4}
-        maxPolarAngle={1.35}
+        minDistance={14}
+        maxDistance={38}
+        minPolarAngle={0.35}
+        maxPolarAngle={1.4}
         autoRotate={!interacted && !reduced}
-        autoRotateSpeed={0.6}
+        autoRotateSpeed={0.55}
         enableDamping
         dampingFactor={0.08}
         onStart={() => setInteracted(true)}
